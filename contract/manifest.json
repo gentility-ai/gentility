@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "b58a3da5fde2680191877ec88a1aa7d06927cc3b30cdf0d0db8c39b488891576"
+      "sha256": "a2c6c14110a317833ac8f2fbae7080ee844af7469b2aa702876548dcf4c58077"
     },
     "config_change/README.md": {
       "executable": false,
@@ -681,7 +681,7 @@
     "fold/manifest.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "1223a0ff5aee2ce4877d04092d7e0fc72ca697c4d73f7265382acb56f5a3546a"
+      "sha256": "e7aa9aeca6ea3eedf74eda3482a01ff029736a26bc6a07a773b7fdb9d0f92d26"
     },
     "fold/mode_unseen/facts.jsonl": {
       "executable": false,
@@ -1348,6 +1348,36 @@
       "owner": "server",
       "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
     },
+    "fold/server_reminder/facts.jsonl": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "b18ed5b3a1c44530630fdea3d19070c75fe192194b0b12d5aa65e14030d93b40"
+    },
+    "fold/server_reminder/row.json": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "34daa781e4dc9927efd9ba4823165b49db06455089291e3bbef31c7c9c3703c7"
+    },
+    "fold/server_reminder_expired/facts.jsonl": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "131cb617f224cc2e46b89131138b6793ecb20a8cbc89fe9ef8b549d6c50e5ef7"
+    },
+    "fold/server_reminder_expired/row.json": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "34daa781e4dc9927efd9ba4823165b49db06455089291e3bbef31c7c9c3703c7"
+    },
+    "fold/server_reminder_withdrawn/facts.jsonl": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "ce25a4e809b830e79799b8f6301972f84d581ec3af49ac0cde21fe4d65960a3e"
+    },
+    "fold/server_reminder_withdrawn/row.json": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "34daa781e4dc9927efd9ba4823165b49db06455089291e3bbef31c7c9c3703c7"
+    },
     "fold/transcript_batch/facts.jsonl": {
       "executable": false,
       "owner": "server",
@@ -1881,7 +1911,7 @@
     "server/rows/feed.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "4c1cd204303c3bcaa8d537439aa27ce6031f38aa3522f263ca2064ad5fd319cb"
+      "sha256": "ab1c781334fa9739e05602180e3bcc07c9914114c76e97a8435ecb2b79cc2602"
     },
     "server/rows/work_session.json": {
       "executable": false,
@@ -3261,11 +3291,11 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 37,
-  "source_commit": "e949f0cecc18096eddb290521f8c97c15f86aab8",
+  "number": 38,
+  "source_commit": "a9bda1ffe854f1bd295290d4cf40f667d6e758d8",
   "versions": {
     "contract": "1.0.0",
-    "fold": 11,
+    "fold": 12,
     "transcript_fold": 1,
     "window": {
       "major": 1,
