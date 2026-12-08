@@ -11,8 +11,6 @@
     ],
     "commit": "000000000",
     "features": [
-      "brief_body",
-      "thread_briefs",
       "thread_settle_finished",
       "questions_list",
       "hello_wants",

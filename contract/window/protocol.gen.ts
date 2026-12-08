@@ -195,11 +195,16 @@ export type BlockedApproval = { request_id: string, tool: string, since: string,
 export type BlockedOnPerson = { observed_at: string, approvals: Array<BlockedApproval>, held_messages: Array<HeldMessage>, };
 
 /**
- * Binding and delivery are independent: a new pin need not have reached
- * the agent yet. Read both from the whole log, not the displayed tail.
+ * Frozen: what an inspection said of a thread's brief before briefs were
+ * removed (T-965). Kept for the released shape; nothing makes one.
  */
 export type Brief = { slug: string, layer: string, version: number, revision_id: string, bound_at: string, delivered_revision_id: string | null, delivered_version: number | null, delivery_source: string | null, };
 
+/**
+ * Frozen: a brief the new-thread picker offered, before briefs were removed
+ * (T-965). Kept for the released shape of `Response::ThreadBriefOptions`;
+ * nothing makes one.
+ */
 export type BriefOption = { slug: string, name: string | null, layer: string, project: string | null, project_name: string | null, version: number, role: string | null, };
 
 /**
@@ -446,7 +451,11 @@ export type Decider = "desk" | "person" | "unknown";
  * A session saved for later, as `SessionView::deferred` carries it: the
  * ask that was recorded, and when.
  */
-export type Deferred = { brief?: string | null, text: string,
+export type Deferred = {
+/**
+ * Frozen: thread briefs were removed (T-965), and nothing fills it.
+ */
+brief?: string | null, text: string,
 /**
  * What the person attached; absent for none.
  */
@@ -1312,7 +1321,7 @@ commands: Array<Command>,
  */
 last_prompt: LastPrompt | null,
 /**
- * The pinned brief and the latest locally recorded instructions delivery.
+ * Frozen: thread briefs were removed (T-965), and nothing fills it.
  */
 brief?: Brief | null,
 /**
@@ -2726,17 +2735,41 @@ full_name: string, default_branch: string | null, private: boolean, };
 /**
  * Everything a window may ask of this machine.
  */
-export type Request = { "type": "hello", wants?: Array<string> | null, expecting?: string | null, token?: string | null, } | { "type": "environments_list" } | { "type": "environment_remove", environment_id: string, } | { "type": "login_start", environment_id: string, } | { "type": "logout", environment_id: string, } | { "type": "mothership_set", web_url: string, mcp_url: string, mode: EnvironmentMode, } | { "type": "net_join" } | { "type": "net_leave" } | { "type": "net_update" } | { "type": "sessions_list", environment_id: string, position?: string | null, } | { "type": "sessions_follow", session_ids: Array<string>, traffic: boolean, } | { "type": "session_get", session_id: string, } | { "type": "ask_read", ask_id: string, } | { "type": "thread_resources", session_id: string, target_session_id: string, } | { "type": "workspace_inventory", session_id: string, after: string | null, } | { "type": "thread_restore", session_id: string, target_session_id: string, } | { "type": "thread_tag_change", session_id: string, target_session_id: string, tag: string, remove: boolean, related_session_id: string | null, } | { "type": "thread_inspect", session_id: string, target_session_id: string, } | { "type": "thread_manage", session_id: string, target_session_id: string, action: string, expected_version: number, reason: string, until: string | null, brief?: string | null, project?: string | null, version?: number | null, expected_revision_id?: string | null, force?: boolean | null, } | { "type": "thread_settle_finished", session_id: string, target_session_ids: Array<string>, reason: string, } | { "type": "project_lifecycle_set", project_path: string, adapter: string | null, } | { "type": "grant_set", actor: string, capability: string, scope: string, allowed: boolean, expires_at?: string | null, reason?: string | null, } | { "type": "grants_read" } | { "type": "thread_delegate", session_id: string, grantee_session_id: string, target_session_id: string, on: boolean, reason: string, expires_in_hours?: number | null, } | { "type": "thread_management_grant", actor_session_id: string, target_session_id: string, allowed: boolean, expires_at: string, reason: string, } | { "type": "thread_cleanup_preview", session_id: string, target_session_id: string, } | { "type": "thread_cleanup", session_id: string, target_session_id: string, preview_id: string, request_key: string, reason: string, } | { "type": "management_operation_read", session_id: string, operation_id: string, } | { "type": "management_operation_retry", session_id: string, operation_id: string, expected_version: number, } | { "type": "management_operation_cancel", session_id: string, operation_id: string, expected_version: number, } | { "type": "usage_turns",
+export type Request = { "type": "hello", wants?: Array<string> | null, expecting?: string | null, token?: string | null, } | { "type": "environments_list" } | { "type": "environment_remove", environment_id: string, } | { "type": "login_start", environment_id: string, } | { "type": "logout", environment_id: string, } | { "type": "mothership_set", web_url: string, mcp_url: string, mode: EnvironmentMode, } | { "type": "net_join" } | { "type": "net_leave" } | { "type": "net_update" } | { "type": "sessions_list", environment_id: string, position?: string | null, } | { "type": "sessions_follow", session_ids: Array<string>, traffic: boolean, } | { "type": "session_get", session_id: string, } | { "type": "ask_read", ask_id: string, } | { "type": "thread_resources", session_id: string, target_session_id: string, } | { "type": "workspace_inventory", session_id: string, after: string | null, } | { "type": "thread_restore", session_id: string, target_session_id: string, } | { "type": "thread_tag_change", session_id: string, target_session_id: string, tag: string, remove: boolean, related_session_id: string | null, } | { "type": "thread_inspect", session_id: string, target_session_id: string, } | { "type": "thread_manage", session_id: string, target_session_id: string, action: string, expected_version: number, reason: string, until: string | null,
+/**
+ * Frozen (T-965): a brief binding's, which was removed. A request
+ * that carries it, or any field below, is refused
+ * (`BRIEFS_REMOVED_MANAGE`).
+ */
+brief?: string | null,
+/**
+ * Frozen (T-965), with `brief`.
+ */
+project?: string | null,
+/**
+ * Frozen (T-965), with `brief`.
+ */
+version?: number | null,
+/**
+ * Frozen (T-965), with `brief`.
+ */
+expected_revision_id?: string | null,
+/**
+ * Frozen (T-965), with `brief`.
+ */
+force?: boolean | null, } | { "type": "thread_settle_finished", session_id: string, target_session_ids: Array<string>, reason: string, } | { "type": "project_lifecycle_set", project_path: string, adapter: string | null, } | { "type": "grant_set", actor: string, capability: string, scope: string, allowed: boolean, expires_at?: string | null, reason?: string | null, } | { "type": "grants_read" } | { "type": "thread_delegate", session_id: string, grantee_session_id: string, target_session_id: string, on: boolean, reason: string, expires_in_hours?: number | null, } | { "type": "thread_management_grant", actor_session_id: string, target_session_id: string, allowed: boolean, expires_at: string, reason: string, } | { "type": "thread_cleanup_preview", session_id: string, target_session_id: string, } | { "type": "thread_cleanup", session_id: string, target_session_id: string, preview_id: string, request_key: string, reason: string, } | { "type": "management_operation_read", session_id: string, operation_id: string, } | { "type": "management_operation_retry", session_id: string, operation_id: string, expected_version: number, } | { "type": "management_operation_cancel", session_id: string, operation_id: string, expected_version: number, } | { "type": "usage_turns",
 /**
  * ISO 8601 UTC; turns that ended at or after this instant.
  */
 since: string, } | { "type": "limits" } | { "type": "session_start",
 /**
- * A thread brief to resolve and pin before starting the agent.
+ * Frozen: thread briefs were removed (T-965). A start that names
+ * one is refused (`BRIEFS_REMOVED`).
  */
 brief?: string,
 /**
- * Omission inherits the opener's bound project; null means none.
+ * Frozen with `brief`, and ignored: an agent on an older core may
+ * still name a project.
  */
 project?: string | null, driver?: string, package?: string, environment_id: string,
 /**
@@ -2914,11 +2947,13 @@ model?: string | null, effort?: string | null,
  */
 review?: string | null, } | { "type": "continuation_prepare", session_id: string, id: string, } | { "type": "continuation_read", session_id: string, } | { "type": "continuation_release", session_id: string, } | { "type": "continuation_chunk", session_id: string, id: string, file: number, offset: number, } | { "type": "continuation_receive", environment_id: string, manifest: Manifest, } | { "type": "continuation_put", environment_id: string, id: string, file: number, offset: number, bytes_b64: string, } | { "type": "continuation_start", environment_id: string, id: string, cwd: string, name: string, harness: string, model: string | null, effort: string | null, } | { "type": "session_open_from",
 /**
- * A thread brief to resolve and pin before starting the agent.
+ * Frozen: thread briefs were removed (T-965). A start that names
+ * one is refused (`BRIEFS_REMOVED`).
  */
 brief?: string,
 /**
- * Omission inherits the opener's bound project; null means none.
+ * Frozen with `brief`, and ignored: an agent on an older core may
+ * still name a project.
  */
 project?: string | null, session_id: string, cwd?: string | null, text: string, title: string, harness?: string | null, mode?: Mode | null, model?: string | null, effort?: string | null, rename_branch?: boolean, titled?: boolean, } | { "type": "session_transcript", session_id: string,
 /**
@@ -4470,12 +4505,12 @@ export const PROTOCOL: Protocol = { major: 1, minor: 55 };
  * What this build's core can do that an older one would silently not:
  * `desk_core::api::FEATURES`. A core's hello says which it has.
  */
-export const FEATURES = ["brief_body", "thread_briefs", "thread_settle_finished", "questions_list", "hello_wants", "machine_confirmation", "shell_models", "frame_trace", "transcript_paging", "hello_host", "start_later", "thread_traffic", "index_follow", "host_upgrade", "steer_injects", "model_catalog", "project_agent_defaults", "inherited_turns", "upgrade_wait", "phone_pairing", "hosts_everywhere", "transcript_brief", "transcript_seq", "transcript_copy", "session_get", "lease_routing", "start_on_host", "titled_open", "named_models", "host_diagnostics", "rehome", "harness_capabilities", "assign_elsewhere", "harness_driver_selection", "native_codex_selection", "unknown_words", "upgrade_following", "repository_store", "repo_warm_base", "fork_review", "transcript_find", "session_star", "machines_read", "session_reopen", "thread_delegate", "groups", "messages_paging", "agents_restart", "looper_chat"] as const;
+export const FEATURES = ["thread_settle_finished", "questions_list", "hello_wants", "machine_confirmation", "shell_models", "frame_trace", "transcript_paging", "hello_host", "start_later", "thread_traffic", "index_follow", "host_upgrade", "steer_injects", "model_catalog", "project_agent_defaults", "inherited_turns", "upgrade_wait", "phone_pairing", "hosts_everywhere", "transcript_brief", "transcript_seq", "transcript_copy", "session_get", "lease_routing", "start_on_host", "titled_open", "named_models", "host_diagnostics", "rehome", "harness_capabilities", "assign_elsewhere", "harness_driver_selection", "native_codex_selection", "unknown_words", "upgrade_following", "repository_store", "repo_warm_base", "fork_review", "transcript_find", "session_star", "machines_read", "session_reopen", "thread_delegate", "groups", "messages_paging", "agents_restart", "looper_chat"] as const;
 
 export type Feature = (typeof FEATURES)[number];
 
 /** Contract vocabulary; not a core's advertisement. */
-export const FEATURE_VOCABULARY = ["brief_body", "thread_briefs", "thread_settle_finished", "questions_list", "hello_wants", "machine_confirmation", "shell_models", "frame_trace", "transcript_paging", "hello_host", "start_later", "thread_traffic", "index_follow", "host_upgrade", "steer_injects", "model_catalog", "project_agent_defaults", "inherited_turns", "upgrade_wait", "phone_pairing", "hosts_everywhere", "transcript_brief", "transcript_seq", "transcript_copy", "session_get", "lease_routing", "start_on_host", "titled_open", "named_models", "host_diagnostics", "rehome", "harness_capabilities", "assign_elsewhere", "harness_driver_selection", "native_codex_selection", "unknown_words", "upgrade_following", "repository_store", "repo_warm_base", "fork_review", "transcript_find", "session_star", "machines_read", "session_reopen", "thread_delegate", "groups", "messages_paging", "agents_restart", "looper_chat", "families", "family_thread", "family_checkout", "family_tools", "family_minders", "family_terminals", "family_files", "family_bound_host", "family_network", "family_home"] as const;
+export const FEATURE_VOCABULARY = ["thread_settle_finished", "questions_list", "hello_wants", "machine_confirmation", "shell_models", "frame_trace", "transcript_paging", "hello_host", "start_later", "thread_traffic", "index_follow", "host_upgrade", "steer_injects", "model_catalog", "project_agent_defaults", "inherited_turns", "upgrade_wait", "phone_pairing", "hosts_everywhere", "transcript_brief", "transcript_seq", "transcript_copy", "session_get", "lease_routing", "start_on_host", "titled_open", "named_models", "host_diagnostics", "rehome", "harness_capabilities", "assign_elsewhere", "harness_driver_selection", "native_codex_selection", "unknown_words", "upgrade_following", "repository_store", "repo_warm_base", "fork_review", "transcript_find", "session_star", "machines_read", "session_reopen", "thread_delegate", "groups", "messages_paging", "agents_restart", "looper_chat", "families", "family_thread", "family_checkout", "family_tools", "family_minders", "family_terminals", "family_files", "family_bound_host", "family_network", "family_home", "brief_body", "thread_briefs"] as const;
 
 export type FeatureWord = (typeof FEATURE_VOCABULARY)[number];
 
@@ -4904,4 +4939,4 @@ export const REQUEST_CLASS: Record<Request["type"], "inbox" | "run" | "host_loca
  * The `thread_manage` actions that are run requests, addressed to the
  * target's holder: `desk_core::api::THREAD_MANAGE_RUN_ACTIONS`.
  */
-export const THREAD_MANAGE_RUN_ACTIONS = ["close", "reopen", "bind_brief", "upgrade_brief"] as const;
+export const THREAD_MANAGE_RUN_ACTIONS = ["close", "reopen"] as const;

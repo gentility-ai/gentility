@@ -215,17 +215,10 @@
     ],
     "payload": [
       "action",
-      "brief",
       "by",
       "epoch",
-      "expected_revision_id",
-      "expected_version",
-      "force",
-      "project",
-      "reason",
       "session_id",
-      "until",
-      "version"
+      "until"
     ],
     "refusals": [
       "archived",
@@ -238,23 +231,17 @@
       "malformed",
       "malformed_payload",
       "management_grant_required",
-      "no_revision",
       "not_found",
       "not_owner",
-      "project_not_found",
       "self_management_off",
       "session_closed",
       "session_running",
-      "stale_brief",
       "stale_epoch",
       "stale_thread",
       "store",
-      "too_large",
-      "unbound",
       "unknown_session",
       "unsupported",
-      "upgrading",
-      "wrong_surface"
+      "upgrading"
     ]
   },
   "session_message": {
@@ -331,14 +318,12 @@
       "refused"
     ],
     "payload": [
-      "brief",
       "cwd",
       "effort",
       "harness",
       "mode",
       "model",
       "organization_id",
-      "project",
       "prompt",
       "repository",
       "session_id",

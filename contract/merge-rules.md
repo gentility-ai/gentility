@@ -27,7 +27,7 @@ different contracts.
 
 The run stream has no field with two concurrent writers. The holder writes
 `branch`, `turns`, `working`, `status`, `prompts_text`, `harness`, `model`
-and `mode`. The server writes `pr_*`, `case_id` and `brief_*`. The question
+and `mode`. The server writes `pr_*` and `case_id`. The question
 slot is shared, but it is keyed by question id and lives on one stream.
 Posture is the only place where many machines write the same field. Arrival
 order is wrong there, and the clock is what makes it right.

@@ -5461,7 +5461,8 @@
     },
     {
       "name": "session.brief",
-      "description": "The scoped session's exact binding-rendered brief body. Empty params; the session comes from the channel or RPC scope. Checks rendered_sha256 before answering; a missing pinned skill or other render drift is pin_mismatch, never a partial body. At most 65536 UTF-8 bytes. A read with no retry or replay; RPC task death is unavailable.",
+      "deprecated": true,
+      "description": "Deprecated: briefs were removed (T-965) and the server answers this `unknown_event`. Kept so the removal takes two changes. The scoped session's exact binding-rendered brief body. Empty params; the session comes from the channel or RPC scope. Checks rendered_sha256 before answering; a missing pinned skill or other render drift is pin_mismatch, never a partial body. At most 65536 UTF-8 bytes. A read with no retry or replay; RPC task death is unavailable.",
       "x-phoenix": {
         "channel": "work_session",
         "event": "brief"
@@ -5893,7 +5894,8 @@
     },
     {
       "name": "sessions.brief_bind",
-      "description": "Bind or upgrade a session brief through Briefs.Binding. Project is a slug; absent inherits the existing binding context. Grants.authorize validates agent attribution. expected_revision_id fences a change; a matching requested revision and context succeeds on retry. Requires thread_briefs.",
+      "deprecated": true,
+      "description": "Deprecated: briefs were removed (T-965) and the server answers this `unknown_event`. Kept so the removal takes two changes. Bind or upgrade a session brief through Briefs.Binding. Project is a slug; absent inherits the existing binding context. Grants.authorize validates agent attribution. expected_revision_id fences a change; a matching requested revision and context succeeds on retry. Requires thread_briefs.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "brief_bind"
@@ -7508,25 +7510,10 @@
         {
           "name": "brief",
           "required": false,
+          "deprecated": true,
+          "description": "Deprecated: briefs were removed (T-965). An open that names one is refused `brief_not_found`; this goes with that refusal.",
           "schema": {
             "type": "string"
-          }
-        },
-        {
-          "name": "brief_version",
-          "required": false,
-          "schema": {
-            "type": "integer"
-          }
-        },
-        {
-          "name": "project",
-          "required": false,
-          "schema": {
-            "type": [
-              "string",
-              "null"
-            ]
           }
         }
       ],
@@ -7584,15 +7571,12 @@
       },
       "x-refusals": [
         "brief_not_found",
-        "brief_too_large",
-        "brief_wrong_surface",
         "forbidden",
         "held_elsewhere",
         "invalid",
         "invalid_id",
         "not_a_holder",
         "not_found",
-        "project_not_found",
         "unknown_actor"
       ]
     },
@@ -8725,35 +8709,49 @@
                 "type": "string"
               },
               "brief": {
-                "type": "string"
+                "type": "string",
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "project": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "version": {
                 "type": [
                   "integer",
                   "null"
                 ],
-                "minimum": 1
+                "minimum": 1,
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "expected_revision_id": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "expected_version": {
-                "type": "integer"
+                "type": "integer",
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "force": {
-                "type": "boolean"
+                "type": "boolean",
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "reason": {
-                "type": "string"
+                "type": "string",
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               }
             },
             "required": [
@@ -8787,23 +8785,17 @@
             "malformed",
             "malformed_payload",
             "management_grant_required",
-            "no_revision",
             "not_found",
             "not_owner",
-            "project_not_found",
             "self_management_off",
             "session_closed",
             "session_running",
-            "stale_brief",
             "stale_epoch",
             "stale_thread",
             "store",
-            "too_large",
-            "unbound",
             "unknown_session",
             "unsupported",
-            "upgrading",
-            "wrong_surface"
+            "upgrading"
           ]
         },
         "session_resume": {
@@ -8917,13 +8909,17 @@
                 "type": "string"
               },
               "brief": {
-                "type": "string"
+                "type": "string",
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               },
               "project": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "deprecated": true,
+                "description": "Deprecated: briefs were removed (T-965); never sent."
               }
             },
             "required": [

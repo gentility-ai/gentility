@@ -540,15 +540,12 @@
     ],
     "open": [
       "brief_not_found",
-      "brief_too_large",
-      "brief_wrong_surface",
       "forbidden",
       "held_elsewhere",
       "invalid",
       "invalid_id",
       "not_a_holder",
       "not_found",
-      "project_not_found",
       "unknown_actor"
     ],
     "open_pr": [

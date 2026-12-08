@@ -24,8 +24,6 @@
     "jsonrpc": "2.0",
     "result": {
       "features": [
-        "brief_body",
-        "thread_briefs",
         "join_hello",
         "fact_accepts",
         "adapter_policy",

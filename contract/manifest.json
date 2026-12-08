@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "eedb85ab90d324a555a45560d75c88cecf23721990c3b6353697d707e6465c74"
+      "sha256": "673650f936cb3b0a2f93ce09d81be10748b1b203c19e8176b4eefc1964a0cf3a"
     },
     "config_change/README.md": {
       "executable": false,
@@ -201,7 +201,7 @@
     "door/hello.json": {
       "executable": false,
       "owner": "core",
-      "sha256": "f31d666ef7712644915582ed06a713f98aac4a7c05423c6f7541c0276103db9a"
+      "sha256": "fabcedca8ea3edd7976b656d5a59c76606d09e073291b85164e11565941c03b8"
     },
     "door/projects_list.json": {
       "executable": false,
@@ -1461,7 +1461,7 @@
     "merge-rules.md": {
       "executable": false,
       "owner": "server",
-      "sha256": "88b36b2487e554c9994a58260e5909033f8768645168972e97d7879fee7b3ce5"
+      "sha256": "190aeada95374cb8d1829710c858ce7b777f96768fbea49c22619dc28cf51661"
     },
     "messages/a_body_found_by_id/answers.json": {
       "executable": false,
@@ -1561,12 +1561,12 @@
     "server/asks.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "9f69d9803e795e8eb31bcd60f6f55f4b3127ec0b2aa7f3d277c643fefd897cf5"
+      "sha256": "12daf219e575226df8f453f95133420d72915af825a4ff5e561cc681ecb79273"
     },
     "server/contract.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "dfe8614ad064f75c65ff7ff6a8e45b687edda7e8399dc652f7ac99aae274c485"
+      "sha256": "a246c1652bb49457e6bdc26435cb17fff0fe62283de22d9e37a5eaa7ba5d1e82"
     },
     "server/desk/answer.json": {
       "executable": false,
@@ -1826,7 +1826,7 @@
     "server/looper_threads/join.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "3a20ced153a0a44ecb94541d4a51dd250946556ca29ea0172fb645e4492ea833"
+      "sha256": "54e125bed3d0222449f43feeceb927ef6f4c749e8cf58db1fd29b79efc6c34bc"
     },
     "server/looper_threads/list.json": {
       "executable": false,
@@ -1901,12 +1901,12 @@
     "server/refusals.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "81b5cfef5f5b98b4f178f971e5ce167ef8f0d54914b93068d6bb7b811b702994"
+      "sha256": "29c8448ea51105534f847fd52fb3d063bf62476bc4cd8b7962ebe3cff85a0f83"
     },
     "server/refused.jsonl": {
       "executable": false,
       "owner": "server",
-      "sha256": "a793a27c12b60b8d7fc473aac269e19375b96b07405bc98adcbd761ef168b267"
+      "sha256": "d27251c1b7d1db97a1b7e6fa95c3febfd8527eb515cc2dcf8103ea7696a49e82"
     },
     "server/rows/feed.json": {
       "executable": false,
@@ -2011,12 +2011,12 @@
     "server/rpc/hello.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "ce0140ad989de63b4dcb814ae26cbd3051ef808bc564992d5ac7f2a76d108a6e"
+      "sha256": "7f07861ca530fbf3d92e45451fae7501fcf643462cfbfceb715323ceacedc734"
     },
     "server/rpc/hello_host.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "471a8fa6c9b1976e6e325658315a9557af8810e0cbb744bef763bd7c1a2d254a"
+      "sha256": "961fd14da361b779fa9deda35e19dcfa6337f30cfde58a7b6a53a91f759a2886"
     },
     "server/rpc/hello_required.json": {
       "executable": false,
@@ -2423,11 +2423,6 @@
       "owner": "server",
       "sha256": "e5ed0f5c5e3c3c8a7c705e7a4885de56b94c2895214fa6a9f2abe76c795ec8cd"
     },
-    "server/work_session/brief.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "9011d94ff0174adf2ea2151129d30bf65537a9a6f512c3f3d37902881724d781"
-    },
     "server/work_session/join.json": {
       "executable": false,
       "owner": "server",
@@ -2492,26 +2487,6 @@
       "executable": false,
       "owner": "server",
       "sha256": "4fdc10241b7d1fd7934fb2ff63f492c3ad8e57003b7212350fc7e79ab5e6d504"
-    },
-    "server/work_sessions/brief_bind.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "2b94ee270cc7907148b99e1fc217dc93b40d3453b31179bba49105a79b91cd8d"
-    },
-    "server/work_sessions/brief_bind_host.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "436124549b4388f9f8a7d85aa8023cb010909589566ef921f5852fc14002c267"
-    },
-    "server/work_sessions/brief_bind_repeat.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "2b94ee270cc7907148b99e1fc217dc93b40d3453b31179bba49105a79b91cd8d"
-    },
-    "server/work_sessions/brief_upgrade.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "f71cb05a99b4ef8ff704307c8344f564fd9db23207cc75a9efae10a0f32a781f"
     },
     "server/work_sessions/changed.json": {
       "executable": false,
@@ -2731,7 +2706,7 @@
     "server/work_sessions/join.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "797f2b6ca20a50ce190727c2b3de07ab914e8f231edb19f306dfb4d2e995f9a4"
+      "sha256": "596696d127ba7bbb5c4a6ff29d93bf4611c0b8197ba582bd975c3963eaf4b64d"
     },
     "server/work_sessions/lease_take.json": {
       "executable": false,
@@ -2842,11 +2817,6 @@
       "executable": false,
       "owner": "server",
       "sha256": "ff5a1557284f9b63b4b55006edb4825f4f3a120525cacd4f3b9ada772261826c"
-    },
-    "server/work_sessions/open_project_brief.json": {
-      "executable": false,
-      "owner": "server",
-      "sha256": "bd8312a8680a7b316f9fe7a20d73d87111417ed3ec827d1e17425f92470ae8cd"
     },
     "server/work_sessions/pr_comment.json": {
       "executable": false,
@@ -2996,7 +2966,7 @@
     "server_tools.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "e6a2ce1d71f7f33a687a1aff558c5103a4c2d7ddf943f2f15fd5f3d59f1eb7c9"
+      "sha256": "111218f9d0c1c3b6e14bbbea6cec3731e7a3b4ea6070d10e24cb4a7e6514e56b"
     },
     "shared/management_waits.json": {
       "executable": false,
@@ -3286,13 +3256,13 @@
     "window/protocol.gen.ts": {
       "executable": false,
       "owner": "core",
-      "sha256": "e999f759e1e003d50364059b8def552e07b6a1d0be4b873f39aad33265b26ab2"
+      "sha256": "1e1e634f44c9a019b2abcc3f1ef391b8ac0c5ffe4140c46233286b6e79ecb715"
     }
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 39,
-  "source_commit": "c0cb94235938eef4a00656717697c59dace38de7",
+  "number": 40,
+  "source_commit": "9e12848ba2d94785130ccf7d4cfa04860b5ed7a7",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,
