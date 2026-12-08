@@ -54,6 +54,14 @@
         "type": "string",
         "description": "Required explanation for closing the task"
       },
+      "task_id": {
+        "type": "string",
+        "description": "Task reference (T-142) or UUID"
+      },
+      "superseded_by": {
+        "type": "string",
+        "description": "Replacement task's reference (T-142) or UUID, when superseded"
+      },
       "disposition": {
         "type": "string",
         "enum": [
@@ -61,14 +69,6 @@
           "dismissed",
           "superseded"
         ]
-      },
-      "superseded_by": {
-        "type": "string",
-        "description": "Replacement task's reference (T-142) or UUID, when superseded"
-      },
-      "task_id": {
-        "type": "string",
-        "description": "Task reference (T-142) or UUID"
       },
       "organization": {
         "type": "string",
@@ -93,11 +93,11 @@
       },
       "text": {
         "type": "string",
-        "description": "Freeform task text. Enough on its own: the first line becomes the title and the full text becomes the body. When body and text are both provided, body takes precedence over text."
+        "description": "Enough on its own: first line becomes title; full text becomes body unless body is provided."
       },
       "items": {
         "type": "array",
-        "description": "Ordered checklist entries as strings or structured runbook steps",
+        "description": "Ordered checklist: strings or structured runbook steps",
         "items": {
           "oneOf": [
             {
@@ -110,8 +110,7 @@
               ],
               "properties": {
                 "text": {
-                  "type": "string",
-                  "description": "Step label"
+                  "type": "string"
                 },
                 "body": {
                   "type": "string",
@@ -127,7 +126,7 @@
       },
       "for": {
         "type": "string",
-        "description": "Optional assignment target: user:<email-or-membership-id>, group:<slug>, or looper:<slug>. When omitted, the task is unassigned."
+        "description": "user:<email-or-membership-id>, group:<slug>, or looper:<slug>; omitted means unassigned"
       },
       "body": {
         "type": "string",
@@ -139,7 +138,7 @@
       },
       "tags": {
         "type": "array",
-        "description": "Tag slugs in the project. A new slug is coined; one too close to an existing tag is refused with candidates.",
+        "description": "Tag slugs in the project (task_tag_list). A new slug is coined; one too close to an existing tag is refused with candidates.",
         "items": {
           "type": "string"
         }
@@ -150,6 +149,46 @@
         "items": {
           "type": "string"
         }
+      },
+      "confirm_new_tags": {
+        "type": "array",
+        "description": "New tag slugs to coin despite a near match",
+        "items": {
+          "type": "string"
+        }
+      },
+      "wait_for": {
+        "type": "string",
+        "description": "Pull request (owner/name#number) or commit (owner/name@sha) the task waits for; it becomes due at wait_until. Use for work owed after a deploy."
+      },
+      "wait_until": {
+        "type": "string",
+        "enum": [
+          "live",
+          "shipped"
+        ],
+        "description": "live (default) or shipped in a Desk release"
+      },
+      "due_at": {
+        "type": "string",
+        "description": "ISO8601 time the task becomes due."
+      },
+      "recurrence_period": {
+        "type": "string",
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "description": "Repeat period. Completing the task creates the next occurrence."
+      },
+      "waiting_on": {
+        "type": "string",
+        "description": "External dependency"
+      },
+      "dedup_key": {
+        "type": "string",
+        "description": "Stable caller-namespaced key used to make retries return the same task"
       },
       "resources": {
         "type": "array",
@@ -205,40 +244,12 @@
           }
         }
       },
-      "waiting_on": {
-        "type": "string",
-        "description": "External dependency"
-      },
-      "due_at": {
-        "type": "string",
-        "description": "ISO8601 deadline"
-      },
-      "recurrence_period": {
-        "type": "string",
-        "enum": [
-          "day",
-          "week",
-          "month"
-        ],
-        "description": "Repeat period. Completing the task creates the next occurrence."
-      },
-      "confirm_new_tags": {
-        "type": "array",
-        "description": "New tag slugs to coin despite a near match",
-        "items": {
-          "type": "string"
-        }
-      },
       "blocked_by": {
         "type": "array",
         "description": "References (T-142) or UUIDs of same-organization tasks blocking this one",
         "items": {
           "type": "string"
         }
-      },
-      "dedup_key": {
-        "type": "string",
-        "description": "Stable caller-namespaced key used to make retries return the same task"
       },
       "organization": {
         "type": "string",
@@ -304,28 +315,16 @@
           "type": "string"
         }
       },
+      "due": {
+        "type": "boolean",
+        "description": "Only open tasks that are due: a passed due_at or a met wait."
+      },
       "kinds": {
         "type": "array",
         "description": "Kind slugs to filter by",
         "items": {
           "type": "string"
         }
-      },
-      "kinds_match": {
-        "type": "string",
-        "enum": [
-          "any",
-          "all"
-        ],
-        "description": "Whether a task must carry any of the kinds (default) or all of them"
-      },
-      "tags_match": {
-        "type": "string",
-        "enum": [
-          "any",
-          "all"
-        ],
-        "description": "Whether a task must carry any of the tags (default) or all of them"
       },
       "actionable": {
         "type": "boolean"
@@ -336,6 +335,22 @@
       },
       "unclaimed": {
         "type": "boolean"
+      },
+      "tags_match": {
+        "type": "string",
+        "enum": [
+          "any",
+          "all"
+        ],
+        "description": "Whether a task must carry any of the tags (default) or all of them"
+      },
+      "kinds_match": {
+        "type": "string",
+        "enum": [
+          "any",
+          "all"
+        ],
+        "description": "Whether a task must carry any of the kinds (default) or all of them"
       },
       "events_limit": {
         "maximum": 100,
