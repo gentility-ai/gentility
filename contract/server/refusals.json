@@ -309,14 +309,6 @@
       "unknown_actor",
       "unknown_message"
     ],
-    "brief": [
-      "forbidden",
-      "not_bound",
-      "organization_closed",
-      "pin_mismatch",
-      "superseded",
-      "too_large"
-    ],
     "join": [
       "computer_install_refused",
       "forbidden",
@@ -351,25 +343,6 @@
     ],
     "ask_read": [
       "not_found"
-    ],
-    "brief_bind": [
-      "archived",
-      "forbidden",
-      "invalid",
-      "malformed_payload",
-      "management_grant_required",
-      "no_revision",
-      "not_a_holder",
-      "not_found",
-      "not_owner",
-      "project_not_found",
-      "session_archived",
-      "session_closed",
-      "stale_brief",
-      "too_large",
-      "unbound",
-      "unknown_actor",
-      "wrong_surface"
     ],
     "claude_route": [
       "no_gateway",
