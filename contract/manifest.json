@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "673650f936cb3b0a2f93ce09d81be10748b1b203c19e8176b4eefc1964a0cf3a"
+      "sha256": "040316eca5e77dbb2212c1efe8b81cb23bc67ce0ac8cb5c9d902d98bd45ddfa1"
     },
     "config_change/README.md": {
       "executable": false,
@@ -681,7 +681,7 @@
     "fold/manifest.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "e7aa9aeca6ea3eedf74eda3482a01ff029736a26bc6a07a773b7fdb9d0f92d26"
+      "sha256": "ca594a6ad4df6d664530feb6cac62f2f58488ac978d9c118c7fe0361ef4e8bcf"
     },
     "fold/mode_unseen/facts.jsonl": {
       "executable": false,
@@ -1378,6 +1378,16 @@
       "owner": "server",
       "sha256": "34daa781e4dc9927efd9ba4823165b49db06455089291e3bbef31c7c9c3703c7"
     },
+    "fold/task_due_standing_subscription/facts.jsonl": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "63a22b387845e9c6d38d665e0a62ff36fcc9f11e6fc2026a320bc9821ad1e7b6"
+    },
+    "fold/task_due_standing_subscription/row.json": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "fa12c63a1d26505096ec8ccffa9788ef25652c0cd455907d024ee377424bf96b"
+    },
     "fold/transcript_batch/facts.jsonl": {
       "executable": false,
       "owner": "server",
@@ -1786,7 +1796,7 @@
     "server/facts.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "656ef5016721158bdfe7f78171972835a7ac3436eb15db9c5faad8841e48037a"
+      "sha256": "89f9e8becdf3ac0d2d0d7233f118a8170d6f6ea6784de02120e679405bc4344c"
     },
     "server/looper_threads/changed_loopers.json": {
       "executable": false,
@@ -3261,8 +3271,8 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 40,
-  "source_commit": "9e12848ba2d94785130ccf7d4cfa04860b5ed7a7",
+  "number": 41,
+  "source_commit": "cc535a050c8817d7e7a0ef1808977253399d90e0",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,

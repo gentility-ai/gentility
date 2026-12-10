@@ -83,6 +83,7 @@
     "server_reminder",
     "server_reminder_expired",
     "server_reminder_withdrawn",
+    "task_due_standing_subscription",
     "transcript_batch",
     "turn_body_running",
     "unknown_fact_kept"
