@@ -1,0 +1,25 @@
+{
+  "event": "append",
+  "payload": {
+    "epoch": 1,
+    "events": [
+      {
+        "client_seq": 4,
+        "event_type": "inference_switch_requested",
+        "payload": {
+          "epoch": 1,
+          "harness": "claude",
+          "machine_id": "00000000-0000-7000-8000-000000000001",
+          "request_seq": 14
+        }
+      }
+    ]
+  },
+  "reply": {
+    "response": {
+      "last_client_seq": 4
+    },
+    "status": "ok"
+  },
+  "topic": "work_session:<session>"
+}

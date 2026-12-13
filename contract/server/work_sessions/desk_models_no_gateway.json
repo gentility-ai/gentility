@@ -54,7 +54,7 @@
           ]
         },
         "omp": {
-          "refused": "no_credit"
+          "refused": "no_gateway"
         }
       }
     },

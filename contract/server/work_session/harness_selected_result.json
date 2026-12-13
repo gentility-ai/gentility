@@ -1,0 +1,23 @@
+{
+  "event": "append",
+  "payload": {
+    "epoch": 1,
+    "events": [
+      {
+        "client_seq": 7,
+        "event_type": "harness_selected",
+        "payload": {
+          "harness": "claude",
+          "inference_switch_seq": 6
+        }
+      }
+    ]
+  },
+  "reply": {
+    "response": {
+      "last_client_seq": 7
+    },
+    "status": "ok"
+  },
+  "topic": "work_session:<session>"
+}

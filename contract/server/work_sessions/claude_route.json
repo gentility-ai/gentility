@@ -6,7 +6,8 @@
   "reply": {
     "response": {
       "route": {
-        "base_url": "http://[<address>]:8317",
+        "base_url": "https://gentility.test",
+        "inference_route_revision": 4,
         "label": "Core7",
         "token": "fixture-claude-token"
       }

@@ -3,6 +3,7 @@
     "artifact_list",
     "artifact_publish",
     "artifact_read",
+    "artifact_request",
     "artifact_source_refresh",
     "ask",
     "board_grant",

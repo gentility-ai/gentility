@@ -101,7 +101,6 @@ Answered only by a machine-owned node. A personal node refuses each with
 | `node.ping` | `{}` | `{version, uptime_s, engines: ["postgres" \| "mysql"]}` — `engines` required |
 | `node.exec` | `{command, timeout_ms, cwd?}` | `{exit, stdout, stderr, truncated}` — `sh -c`, output capped |
 | `node.sql` | `{engine, host, port, database, user, password, sql, read_only, timeout_ms, max_rows?}` | `{columns, rows, row_count, truncated}` — one transaction, read-only when asked |
-| `node.gateway_install` | `{move_id, bundle_url, sha256}` | `{result, reason?, running: {bundle, upstream_version, plugin_version}}` |
 
 The server sends `timeout_ms` on `node.exec` and `node.sql` only. It sends
 neither `cwd` nor `max_rows` today. `port` and `user` may be `null` (the
@@ -129,7 +128,7 @@ after every machine-owned node's hello. A `node.ping` answer without an
 ### Timeouts
 
 The server's timer is the caller's timeout, for every method, whether or not
-the params carry `timeout_ms` (`node.ping` and `node.gateway_install` do not).
+the params carry `timeout_ms` (`node.ping` does not).
 When it fires the call is over: a caller still waiting is answered `timeout`,
 and an answer that arrives later is dropped silently. `node.exec`'s
 `timeout_ms` is a second shorter than the caller's (at least a second), so the
@@ -160,8 +159,8 @@ Closes:
 ## Bridge
 
 Until the Crystal agent is deleted, `Gentility.Connector.NodeBridge` maps
-Crystal's `ping`, `check_capabilities`, `execute`, `psql_query`,
-`mysql_query` and `gateway_install` onto these methods and back, so every
+Crystal's `ping`, `check_capabilities`, `execute`, `psql_query` and
+`mysql_query` onto these methods and back, so every
 `Gentility.Connector.call/4` caller is served unchanged. Any other Crystal op
 is `unsupported`.
 

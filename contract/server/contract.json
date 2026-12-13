@@ -1378,7 +1378,7 @@
     },
     {
       "name": "lobby.join",
-      "description": "The join of `work_sessions:<org>`: the core's hello, answered with the server's feature words and what this organization's desks work under. `claude_route` is true while the organization's inference route has its Claude switch on, whatever the gateway's state (`Gentility.Sessions.ClaudeRoutes.routed?/1`): a core asks `lobby.claude_route` only for an organization it last heard true, failing the start closed if that is refused, and otherwise starts Claude on the person's own login at once, offline too. Every rejoin answers it afresh.",
+      "description": "The join of `work_sessions:<org>`: the core's hello, answered with the server's feature words and what this organization's desks work under. `claude_route` is true while the organization's inference route has its Claude switch on, even when the provider is unavailable (`Gentility.Sessions.ClaudeRoutes.routed?/1`): a core asks `lobby.claude_route` only for an organization it last heard true, failing the start closed if that is refused, and otherwise starts Claude on the person's own login at once, offline too. Every rejoin answers it afresh.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "join"
@@ -2861,7 +2861,7 @@
     },
     {
       "name": "models.claude_route",
-      "description": "A session's Claude Code route through the organization's model gateway (`Gentility.Sessions.ClaudeRoutes`). `route` is null while the organization has no inference route or its Claude switch is off: Claude starts on the person's own login. Otherwise it is a key minted for this session alone, and `base_url` is the gateway's origin with no `/v1`. A refusal's `message` names the switch in organization settings; a Desk fails the start closed on either word.",
+      "description": "A Claude launch returns null when disabled or absent. An organization provider returns a Gentility session token and the bare Gentility origin. Claude appends /v1/messages. A refusal stops the launch.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "claude_route"
@@ -2874,6 +2874,14 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "inference_switch_seq",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
           }
         }
       ],
@@ -2896,6 +2904,11 @@
                 },
                 "token": {
                   "type": "string"
+                },
+                "inference_route_revision": {
+                  "description": "The provider revision bound to the session credential. Record on each turn started by this agent.",
+                  "type": "integer",
+                  "minimum": 1
                 }
               },
               "required": [
@@ -2925,13 +2938,36 @@
     },
     {
       "name": "models.codex_route",
-      "description": "The organization's inference route for Codex, resolved afresh (`Gentility.Sessions.InferenceRoutes.resolve_for/2`). `route` is null while the organization has no route or no service on it, or its Codex switch is off: Codex starts on the person's own login. Otherwise it names the route and the 6net service serving it, `base_url` is the gateway with `/v1`, and `bearer` is the organization's access key for the gateway, a secret the core keeps out of every log and inspector. Every failure, a service not selectable now included, is `route_unavailable`, and a core fails Codex's start closed on it. No payload is read.",
+      "description": "A Codex launch uses a Gentility session token. Only a disabled or absent route returns null. A provider launch requires session_id and returns service_id set to gentility, the Gentility /v1 base and a secret bearer. A client too old to send session_id receives route_unavailable. A readiness probe is a separate read that returns only the label of an enabled route and never issues a credential.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "codex_route"
       },
       "paramStructure": "by-name",
-      "params": [],
+      "params": [
+        {
+          "name": "session_id",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "probe",
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "inference_switch_seq",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
       "result": {
         "name": "route",
         "schema": {
@@ -2958,6 +2994,11 @@
                 "bearer": {
                   "description": "A bearer secret.",
                   "type": "string"
+                },
+                "inference_route_revision": {
+                  "description": "The provider revision bound to the session credential. Record on each turn started by this agent.",
+                  "type": "integer",
+                  "minimum": 1
                 }
               },
               "required": [
@@ -2986,7 +3027,7 @@
     },
     {
       "name": "models.list",
-      "description": "Which models a Desk may offer, per harness (`Gentility.Sessions.Models.for_desk/2`). Claude's and Codex's are every name the server has seen and priced, in name order; a name seen and not priced is not listed, and a core reads an absent name as unpriced. oh-my-pi's is its grant (`Gentility.Sessions.OmpRoutes.access/1`): the gateway's offer in its own order, or `refused`, the word for why there is none. A row carries its name and `priced` and, for Claude and Codex, each row's `legacy` and `new` marks as the server derives them. Claude and Codex rows also carry an optional spec_id. For aliases it is withheld while the latest label change is newer than the latest decision; price and marks remain during that interval. A name the catalog prices directly always carries its code, whatever its label.",
+      "description": "Which models a Desk may offer, per harness (`Gentility.Sessions.Models.for_desk/2`). For an enabled organization provider the list contains its exact authorized IDs and priced means eligible without a platform charge. The following catalog rules apply to other routes. Claude's and Codex's are every name the server has seen and priced, in name order; a name seen and not priced is not listed, and a core reads an absent name as unpriced. oh-my-pi lists the organization's granted models in order or returns `refused` with the reason. A row carries its name and `priced` and, for Claude and Codex, each row's `legacy` and `new` marks as the server derives them. Claude and Codex rows also carry an optional spec_id. For aliases it is withheld while the latest label change is newer than the latest decision; price and marks remain during that interval. A name the catalog prices directly always carries its code, whatever its label.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "desk_models"
@@ -3013,7 +3054,7 @@
                             "type": "string"
                           },
                           "priced": {
-                            "description": "Always true: a name the server does not price is not listed.",
+                            "description": "True for an eligible provider ID or a name priced by the catalog.",
                             "type": "boolean"
                           },
                           "legacy": {
@@ -3054,7 +3095,7 @@
                             "type": "string"
                           },
                           "priced": {
-                            "description": "Always true: a name the server does not price is not listed.",
+                            "description": "True for an eligible provider ID or a name priced by the catalog.",
                             "type": "boolean"
                           },
                           "legacy": {
@@ -3096,7 +3137,7 @@
                             "type": "string"
                           },
                           "priced": {
-                            "description": "Always true: a name the server does not price is not listed.",
+                            "description": "True for an eligible provider ID or a name priced by the catalog.",
                             "type": "boolean"
                           }
                         },
@@ -3108,7 +3149,7 @@
                       }
                     },
                     "refused": {
-                      "description": "`no_credit` or `no_gateway`.",
+                      "description": "`no_gateway`, or `no_credit` from older servers.",
                       "type": "string"
                     }
                   },
@@ -3140,7 +3181,7 @@
     },
     {
       "name": "models.omp_access",
-      "description": "Whether the organization would grant oh-my-pi a route, and the models it would offer, each priced, in the gateway's order (`Gentility.Sessions.OmpRoutes.access/1`). Mints nothing. `no_gateway` is no Desk gateway that can serve them, `no_credit` an organization with no credit, each with a sentence; anything else is `route_unavailable`.",
+      "description": "Returns the models granted to oh-my-pi in provider order without issuing a credential. An absent, disabled or empty grant returns `no_gateway`. Older servers may return `no_credit`.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "omp_access"
@@ -3178,7 +3219,7 @@
     },
     {
       "name": "models.omp_route",
-      "description": "A fresh oh-my-pi key for one session on the organization's Desk gateway (`Gentility.Sessions.OmpRoutes.grant/2`). It revokes the session's earlier key, and is handed out only once the gateway accepts it. `token` is a bearer secret for the omp process's environment alone, never written or logged; `base_url` is the gateway's, with `/v1`, and `models` what the key may use. A closed session, or one this organization does not hold, is `route_unavailable`, as is every failure but `no_gateway` and `no_credit`.",
+      "description": "A session credential and exact models for oh-my-pi. An organization provider returns the Gentility /v1 base and a Gentility session token without requiring platform credit. Keep the token in the process environment only.",
       "x-phoenix": {
         "channel": "work_sessions",
         "event": "omp_route"
@@ -3190,6 +3231,14 @@
           "required": true,
           "schema": {
             "type": "string"
+          }
+        },
+        {
+          "name": "inference_switch_seq",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
           }
         }
       ],
@@ -3213,6 +3262,11 @@
                   "items": {
                     "type": "string"
                   }
+                },
+                "inference_route_revision": {
+                  "description": "The provider revision bound to the session credential. Record on each turn started by this agent.",
+                  "type": "integer",
+                  "minimum": 1
                 }
               },
               "required": [

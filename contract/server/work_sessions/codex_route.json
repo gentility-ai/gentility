@@ -1,14 +1,17 @@
 {
   "event": "codex_route",
-  "payload": {},
+  "payload": {
+    "session_id": "<session>"
+  },
   "reply": {
     "response": {
       "route": {
-        "base_url": "http://[<address>]:8317/v1",
-        "bearer": "codex_fixture-secret",
+        "base_url": "https://gentility.test/v1",
+        "bearer": "<token>",
         "id": "00000000-0000-7000-8000-000000000001",
+        "inference_route_revision": 1,
         "label": "Core7",
-        "service_id": "00000000-0000-7000-8000-000000000002"
+        "service_id": "gentility"
       }
     },
     "status": "ok"

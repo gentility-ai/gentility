@@ -1,0 +1,22 @@
+{
+  "event": "append",
+  "payload": {
+    "epoch": 1,
+    "events": [
+      {
+        "client_seq": 5,
+        "event_type": "inference_switch_failed",
+        "payload": {
+          "inference_switch_seq": 4
+        }
+      }
+    ]
+  },
+  "reply": {
+    "response": {
+      "last_client_seq": 5
+    },
+    "status": "ok"
+  },
+  "topic": "work_session:<session>"
+}

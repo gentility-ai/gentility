@@ -6,7 +6,8 @@
   "reply": {
     "response": {
       "route": {
-        "base_url": "http://[<address>]:8317/v1",
+        "base_url": "https://gentility.test/v1",
+        "inference_route_revision": 1,
         "models": [
           "glm-5.3-flash",
           "mimo-v2.6-pro",
