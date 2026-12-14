@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "0e55092af0746630c98d1b2e0d960617c33f8ea7b55739fd18cb7cd5342a28ca"
+      "sha256": "b1ce0aa6fdf3cf349d773243dab9fbbe09d30619f38b0c1e8977e28c4f0bc495"
     },
     "config_change/README.md": {
       "executable": false,
@@ -1576,7 +1576,7 @@
     "server/contract.json": {
       "executable": false,
       "owner": "server",
-      "sha256": "52cc45a247c548ad87621543759fa4c9b8c63d85551abcedaadb9d437cbce1ac"
+      "sha256": "6a38db86eb7d71862feea0d82b2507a4d34c4c5c7ee68690804223743bd24bf3"
     },
     "server/desk/answer.json": {
       "executable": false,
@@ -1752,6 +1752,11 @@
       "executable": false,
       "owner": "server",
       "sha256": "7284291106a831bdbfa61ac268a3adc246c120850ec6eb62b53a0d1fd130f522"
+    },
+    "server/desk/heartbeat_guest.json": {
+      "executable": false,
+      "owner": "server",
+      "sha256": "0947014e9771699f054eeefdffa1a0106bbdc3ad1841e78944dde7d7f50ea8e6"
     },
     "server/desk/join.json": {
       "executable": false,
@@ -3301,8 +3306,8 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 43,
-  "source_commit": "b281febe73fcc92c2046177ee93f0156fe245c02",
+  "number": 44,
+  "source_commit": "7964a51bcb2559986c93569ae2e946b6528df883",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,

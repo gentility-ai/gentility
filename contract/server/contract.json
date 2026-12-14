@@ -2196,7 +2196,12 @@
         "name": "heard",
         "schema": {
           "type": "object",
-          "properties": {},
+          "properties": {
+            "server_time": {
+              "type": "string",
+              "description": "UTC at reply in ISO 8601 with microseconds, only for a computer install. Older servers omit it."
+            }
+          },
           "additionalProperties": false
         }
       },
