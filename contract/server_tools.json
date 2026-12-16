@@ -13,7 +13,6 @@
     "board_read",
     "board_retire",
     "db_access",
-    "db_browse",
     "db_clone",
     "db_create",
     "db_delete",
