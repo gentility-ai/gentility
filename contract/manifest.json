@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "a5331f18877e9e1543361e44b4cb0a1f5f0ed5f8297d850bf1fcc68bd7a3ab5f"
+      "sha256": "e3667f7d8c030260bf49046f955ec9bebdb9a4cb8a66b812fd498ded5431a821"
     },
     "config_change/README.md": {
       "executable": false,
@@ -3306,8 +3306,8 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 46,
-  "source_commit": "f975a462187789498754136b141167470244e223",
+  "number": 47,
+  "source_commit": "28e2be196a4312fa69740ac4df04339ab717746b",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,
