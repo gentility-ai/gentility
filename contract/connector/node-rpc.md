@@ -267,3 +267,30 @@ server logs that it was not retried because the node may have run it. This is a
 rule, not a hint: an `exec` or a gateway install is never run twice to cover a
 silent node. A repeatable op that times out on the node and then runs on the
 Crystal agent can take up to twice the caller's timeout.
+
+## Jobs on the mothership
+
+What `Gentility.MachineJobs` does with the `node.job.*` methods and
+`job.ended`.
+
+- **Refusals are read by `data.reason`**, never by the code. An error that
+  names none of the refusal words is a fault, and says nothing about whether
+  a start was heard.
+- **A start** is asked after its fact is committed. Refused, the job ends at
+  once. Unanswered, or answered by a fault or a closed socket, it is asked
+  again with the same id for thirty seconds and never after that: a connector
+  that had lost its disk would run the command twice. An answer of
+  `not_started` is recorded, since no report need follow it. Any other ending
+  in an answer is left to `job.ended`, which brings the tail.
+- **`job.ended`** is taken from a machine's connection only; a personal node
+  is answered `unknown_event`. `tail` is cut to its last 16 KB whatever was
+  sent, and an `exit` that is not an integer or `null` is
+  `malformed_payload`. A `reason` the mothership does not know is kept as an
+  ending of unknown reason. A failure to record is the error `not_recorded`,
+  to be sent again, and the socket stays up.
+- **A check** asks `node.job.read` once the thirty seconds are over and again
+  five minutes past the job's deadline. `unknown_job` ends the job as lost,
+  and an ending is recorded. A machine that cannot be reached is asked again
+  hourly, until a day past the deadline.
+- **A Crystal agent is never asked.** A machine served only by one is told its
+  connector is too old.
