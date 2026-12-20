@@ -98,6 +98,13 @@ same digests as `"checksums": {"<os>/<arch>": "<sha256 hex>"}` (lower hex).
 The manifest is for discovery: a node verifies a download against the copy in
 its authenticated config document, never against the manifest's.
 
+`gentility update` is the exception, because a person runs it and a server may
+hold no config document. It reads the manifest at the origin the machine's
+credential came from (the MCP host answers it as the web host does), downloads
+`/downloads/connector/<os>/<arch>` from that same origin, and checks the
+manifest's digest. It ignores `url` and follows no redirect. It installs
+whatever is published when its own bytes differ, and compares no versions.
+
 ### Presence
 
 A machine-owned node (the hello's principal has a `machine_id`) registers in
