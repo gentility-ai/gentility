@@ -3,7 +3,7 @@
 Spec: `docs/superpowers/specs/2026-11-10-connector-as-the-one-agent-design.md`.
 
 One JSON-RPC 2.0 WebSocket from `gentility serve` to the mothership. The
-node holds it for as long as it runs and reconnects with capped, jittered
+connector holds it for as long as it runs and reconnects with capped, jittered
 backoff. It is the node's presence.
 
 The server side is `GentilityWeb.NodeRpc` (the upgrade) and
@@ -11,13 +11,29 @@ The server side is `GentilityWeb.NodeRpc` (the upgrade) and
 
 ## Upgrade
 
-`GET /node/rpc` with `Authorization: Node <node_id> <credential>`. The node
-names itself; the credential confirms it. 403 `{"reason":"unauthorized"}`
-otherwise; 426 when the request is not a WebSocket upgrade. The credential is
-checked first, so a request that is not an upgrade and has a bad credential
-gets 403, not 426. A node whose credential is revoked is refused the same way
-(403) at its next connect, and a socket it holds open is closed `4401` as soon
-as the revocation commits.
+`GET /node/rpc`, on the web host or the MCP host (the one a connector signed
+in at), with one of two `Authorization` headers:
+
+| header | who | checked against |
+|---|---|---|
+| `Machine <machine_id> <access_key>` | a server | the machine's own access key |
+| `Node <node_id> <credential>` | a personal node, or a server enrolled before machines held their own credential | the overlay node's credential |
+
+The caller names itself, and the secret must be that caller's. A node's
+credential is never a lookup key. A machine's key finds its machine, which
+must be the one the header names; a key from a closed organization answers
+`organization_closed` whichever machine is named.
+A server needs no place on the overlay to sign in. 403
+`{"reason":"unauthorized"}` otherwise, which is also what a deleted machine
+and a machine made for a loop's computer get; 403
+`{"reason":"organization_closed"}` while the caller's organization is closed;
+426 when the request is not a WebSocket upgrade. The secret is checked first,
+so a request that is not an upgrade and has a bad secret gets 403, not 426.
+
+A node whose credential is revoked, and a machine whose key is rotated or
+which is deleted, is refused (403) at its next connect, and a socket it holds
+open is closed `4401` as soon as the change commits. A machine deleted between
+the upgrade and its hello is closed `4401` at the hello.
 
 Text frames only; a frame is at most 64,000,000 bytes. A larger frame closes
 the socket (1009).
@@ -33,9 +49,12 @@ Exactly one request, first:
 
 | method | params | result |
 |---|---|---|
-| `rpc.hello` | `{version, overlay_address?, services: [string]}` | `{principal: {kind: "node", node_id, machine_id}, update: {latest_version, min_version, manifest_url}}` |
+| `rpc.hello` | `{version, overlay_address?, services: [string]}` | `{principal, update: {latest_version, min_version, manifest_url}}` |
 
-`principal.machine_id` is `null` for a personal node. Each `update` field may
+`principal` is `{kind: "machine", machine_id}` for a caller that signed in as
+its machine and `{kind: "node", node_id, machine_id}` for one that signed in
+as a node, where `machine_id` is `null` for a personal node. Only a caller
+with a machine is sent a server method. Each `update` field may
 be `null`: no release found, or no floor set.
 
 A refusal is a JSON-RPC error whose `error.data.reason` is its word and whose
