@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "654ee9da442fa353f59f11beb688fc7f76c8de62a6c18b2a181fdde2a27cc3ef"
+      "sha256": "6169555d9248be7e184f52250129b0d66c9932af74f4ac7bc716c20013fca362"
     },
     "config_change/README.md": {
       "executable": false,
@@ -161,7 +161,7 @@
     "connector/node-rpc.md": {
       "executable": false,
       "owner": "server",
-      "sha256": "0b29d3d3da8134880fa440148b4da0245c55b8a723ba271db6c15ff59e0f4316"
+      "sha256": "9288e559fc1107ce03760f6bdee4d094c121940cf40bf1042d292b3abc8cf3d5"
     },
     "connector/peer_header_vectors.json": {
       "executable": false,
@@ -3306,8 +3306,8 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 48,
-  "source_commit": "b85944cb621cb95da0cf37ad5acbc46764191d49",
+  "number": 49,
+  "source_commit": "b465b6511da51a6f97e53d8200dbdd7ba0131d30",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,

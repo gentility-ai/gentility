@@ -45,7 +45,7 @@ its machine's presence flips offline and online each time.
 
 ## From the node
 
-Exactly one request, first:
+One request, first:
 
 | method | params | result |
 |---|---|---|
@@ -65,6 +65,25 @@ below the floor Y; update from the manifest."), then close `4426`. A second
 hello: refused `-32001 hello_said`. Any other method: `-32001 hello_required`
 before the hello, `-32601 unknown_event` after. (`-32001 hello_said` means
 code `-32001`, `data.reason` `hello_said`.) Notifications are ignored.
+
+The second request a connector makes, after its hello, for each job that has
+ended (see "Jobs"):
+
+| method | params | result |
+|---|---|---|
+| `job.ended` | `{id, reason, exit, duration_ms, truncated, tail}` | see below |
+
+`tail` is the last 16 KB of output as text, so the ending can be read with
+the machine offline. The mothership answers one of three ways, and the
+connector does exactly one thing for each:
+
+- `{}`: recorded, or already recorded. Stop sending.
+- An error whose `data.reason` is `unknown_job` or `malformed_payload`: it
+  will never be recorded. Stop sending, and log it. `unknown_job` is also
+  the answer to another machine's job.
+- **Anything else**, including `-32601` from a mothership rolled back to
+  before jobs, a timeout, and a closed socket: not heard. Send again, with
+  backoff, on the live socket and after every hello.
 
 Responses to the server's requests carry the server's id (`"s:<n>"`).
 
@@ -126,6 +145,9 @@ Answered only by a machine-owned node. A personal node refuses each with
 |---|---|---|
 | `node.ping` | `{}` | `{version, uptime_s, engines: ["postgres" \| "mysql"]}` — `engines` required |
 | `node.exec` | `{command, timeout_ms, cwd?}` | `{exit, stdout, stderr, truncated}` — `sh -c`, output capped |
+| `node.job.start` | `{id, command, timeout_ms, cwd?}` | `{state, ...ending}`; the same answer for an id it already holds |
+| `node.job.read` | `{id, offset, max_bytes}` | `{records, next_offset, state, ...ending}` |
+| `node.job.stop` | `{id}` | `{state, ...ending}`; SIGTERM to the group, SIGKILL after ten seconds |
 | `node.sql` | `{engine, host, port, database, user, password, sql, read_only, timeout_ms, max_rows?}` | `{columns, rows, row_count, truncated}` — one transaction, read-only when asked |
 
 The server sends `timeout_ms` on `node.exec` and `node.sql` only. It sends
@@ -150,6 +172,43 @@ machine: the server records each engine as the machine's database client
 (`psql`, `mysql`) when the capability probe runs, which it does half a second
 after every machine-owned node's hello. A `node.ping` answer without an
 `engines` list is an error the server logs; it keeps the capabilities it had.
+
+### Jobs
+
+Spec: `docs/superpowers/specs/2026-12-20-machine-jobs-and-the-looper-tool-design.md`.
+
+A job is a command the server runs apart from the socket, under an id the
+mothership minted before it asked. `timeout_ms` is required and at most 24
+hours.
+
+`state` is `running` or `ended`. An ending is `{reason, exit, duration_ms,
+truncated}`:
+
+| `reason` | means | `exit` |
+|---|---|---|
+| `exited` | the shell exited | its code |
+| `timed_out` | killed at `timeout_ms` | `null` |
+| `stopped` | killed by `node.job.stop` | `null` |
+| `lost` | the daemon restarted under it | `null` |
+| `not_started` | the command could not be run (a `cwd` that is not there) | `null` |
+
+A refusal is a JSON-RPC error whose `data.reason` is one of `busy` (four jobs
+already run), `unknown_job` (on `read` and `stop`, for an id this connector
+does not hold) or `malformed_payload`. A refused start made no job.
+
+`records` is the job's output as the connector read it: an array of
+`{t, s, d}`, where `t` is milliseconds since the job started, `s` is `"out"`
+or `"err"`, and `d` is the text. A record is one line where the command wrote
+whole lines and is cut at 64 KB where it did not; a `d` that does not end in
+a newline is the first part of a line the next record of that stream
+continues. `offset` and `next_offset` are byte positions in the connector's
+file and always fall between records. A page holds at least one record,
+whatever `max_bytes` says, and an empty `records` with `state: "ended"` is
+the end.
+
+A connector that predates jobs answers `-32601`, and the mothership says so
+in words: "this machine's connector is too old to run jobs". No capability is
+advertised and nothing is negotiated.
 
 ### Timeouts
 
