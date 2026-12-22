@@ -11,7 +11,7 @@
     "VERSION": {
       "executable": false,
       "owner": "publisher",
-      "sha256": "7ea9844ae84eccbf55e8330640865e36c43521e45a1baec24233327aab7e6595"
+      "sha256": "9e62e6489fcc4bc58be7cb23e74d25cbfcc3732c1f70e8c37f12a756d1db9381"
     },
     "config_change/README.md": {
       "executable": false,
@@ -146,7 +146,7 @@
     "connector/capvers.md": {
       "executable": false,
       "owner": "server",
-      "sha256": "bcf737c8235b56c7f0a651cc35840af000dda6dba7d0e2ae15690766ea1b6144"
+      "sha256": "37fa1a3d0eef4c7629b95d5b7df9e920487d394d0c69040d93c6cac2574c5ab5"
     },
     "connector/login_origins.json": {
       "executable": false,
@@ -3306,8 +3306,8 @@
   },
   "format": 1,
   "manifest_owner": "publisher",
-  "number": 50,
-  "source_commit": "233111b6a286da7a08851e2edb4dea35250837f2",
+  "number": 51,
+  "source_commit": "046007ada3c555feb256f467c9cf0d5f7411638e",
   "versions": {
     "contract": "1.0.0",
     "fold": 12,

@@ -9,7 +9,7 @@ capver and is listed here so the three are found in one place:
 | Register | Between | Source of truth | Current | Floor |
 |---|---|---|---|---|
 | **agent capver** | the Crystal agent and the Phoenix app, over `wss /agent` | `Gentility.Connector.Protocol` (`lib/gentility/connector/protocol.ex`) | 5 | 2 |
-| **`node_capver`** | the Go Connector and the mothership, over the overlay | `Gentility.Overlay.Capver` (`lib/gentility/overlay/capver.ex`) | 1 | 1 |
+| **`node_capver`** | the Go Connector and the mothership, over the overlay | the 6net control service where it holds the network (production and staging); `Gentility.Overlay.Capver` (`lib/gentility/overlay/capver.ex`) for the local backend | 2 | 1 |
 | **Desk protocol** | the Desk window, `desk call` and `desk mcp`, and the Desk core, over the control socket and a pairing | `desk_core::api::PROTOCOL` (`desk/core/src/api.rs`), snapshot `desk/core/protocol/released.json` | 1.1 | 1 |
 
 Desk's rules are its own (`desk/README.md`, "What the app adds to the core"):
@@ -386,8 +386,11 @@ Agent change: gentility-ai/agent#7.
 
 # Node capability versions (`node_capver`)
 
-> **Current node_capver:** **1** &nbsp;&nbsp; **Floor:** **1**
-> **Source of truth:** `Gentility.Overlay.Capver` (`lib/gentility/overlay/capver.ex`)
+> **Current node_capver:** **2** &nbsp;&nbsp; **Floor:** **1**
+> **Source of truth:** the 6net control service where it holds the network
+> (production and staging). `Gentility.Overlay.Capver`
+> (`lib/gentility/overlay/capver.ex`) serves only the local backend and stays
+> at 1.
 > **Design:** `protocol/2026-08-28-org-overlay-network-design.md` §15
 > **Phase 1 plan:** `docs/plans/2026-08-28-overlay-phase1-master.md` §2.1
 
@@ -437,6 +440,25 @@ headscale fork — and it moves only when we move the pinned pair
 5. Raise the floor later, on its own dated decision, once the fleet is above it.
 
 ## node_capver history
+
+### node_capver 2 — one /80 per organization
+
+**2026-12-22.** The 6net service gives each organization a `/80` instead of a
+`/64`: an address is `fd06:6e7:0:<organization, 32 bits>:0:<host, 32 bits>`,
+and 65,536 organizations share each `/64`. Nothing else a node says changes.
+Every address issued before the move is unchanged, because an old `/64` is the
+first `/80` of itself.
+
+A capver 2 Connector (6net client `v0.3.0`) reads an organization as its
+`/80` and works against a service at either number. A capver 1 Connector
+reads a `/64` and would take two organizations sharing one for a single
+organization, so the service raises its floor to 2 in the same release that
+starts allocating `/80`s: after that deploy a capver 1 node is answered `426`
+and stops until it is updated. The fleet moves to 2 first.
+
+The local backend's allocator still gives a whole `/64` and its register
+stays at 1. It admits a capver 2 Connector, and it cannot read an
+organization the service placed further into a `/64`.
 
 ### node_capver 1 — enrollment, config, presence, egress admit, the gateway hop
 
