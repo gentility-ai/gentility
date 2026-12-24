@@ -49,13 +49,18 @@ One request, first:
 
 | method | params | result |
 |---|---|---|
-| `rpc.hello` | `{version, overlay_address?, services: [string]}` | `{principal, update: {latest_version, min_version, manifest_url}}` |
+| `rpc.hello` | `{version, overlay_address?, services: [string], runner?}` | `{principal, update: {latest_version, min_version, manifest_url}}` |
 
 `principal` is `{kind: "machine", machine_id}` for a caller that signed in as
 its machine and `{kind: "node", node_id, machine_id}` for one that signed in
 as a node, where `machine_id` is `null` for a personal node. Only a caller
 with a machine is sent a server method. Each `update` field may
 be `null`: no release found, or no floor set.
+
+`runner` is `{account, os}` on a machine whose administrator lets agent
+sessions run there, and `null` or absent on any other (see "Sessions").
+`account` is the one they run as, and `os` is Go's word for the system
+(`darwin`).
 
 A refusal is a JSON-RPC error whose `error.data.reason` is its word and whose
 `error.message` is prose for a person. Match on `data.reason` and the code,
@@ -146,6 +151,7 @@ Answered only by a machine-owned node. A personal node refuses each with
 | `node.ping` | `{}` | `{version, uptime_s, engines: ["postgres" \| "mysql"]}` — `engines` required |
 | `node.exec` | `{command, timeout_ms, cwd?}` | `{exit, stdout, stderr, truncated}` — `sh -c`, output capped |
 | `node.job.start` | `{id, command, timeout_ms, cwd?}` | `{state, ...ending}`; the same answer for an id it already holds |
+| `node.session.start` | `{id, command, timeout_ms, stdin, env}` | as `node.job.start` |
 | `node.job.read` | `{id, offset, max_bytes}` | `{records, next_offset, state, ...ending}` |
 | `node.job.stop` | `{id}` | `{state, ...ending}`; SIGTERM to the group, SIGKILL after ten seconds |
 | `node.sql` | `{engine, host, port, database, user, password, sql, read_only, timeout_ms, max_rows?}` | `{columns, rows, row_count, truncated}` — one transaction, read-only when asked |
@@ -209,6 +215,36 @@ the end.
 A connector that predates jobs answers `-32601`, and the mothership says so
 in words: "this machine's connector is too old to run jobs". No capability is
 advertised and nothing is negotiated.
+
+### Sessions
+
+Spec: `docs/superpowers/specs/2026-12-22-runners-design.md`.
+
+A session is a job that runs a coding agent. `node.session.start` begins one,
+and from then on it is a job: `node.job.read`, `node.job.stop` and `job.ended`
+serve it unchanged, and it counts among the four that may run. It differs in
+where and as whom it runs:
+
+- **As the account in the machine's own `runner.json`**, through that account's
+  login shell. The mothership never names an account. When the connector cannot
+  become it, nothing runs and the job ends `not_started`.
+- **In a fresh folder** that belongs to the account. It takes no `cwd`.
+- **With `env`**, a map of names in capitals to values, added to an environment
+  written out in full, and **`stdin`**, a string. Both are kept in memory only:
+  they are in no file or log. `command` is kept as any job's is, so a secret
+  goes in `env` and is named by its variable.
+
+When it ends, however it ends, the connector kills everything running as the
+account and closes the folder. It does the same at its next start for a
+session the last daemon left. It stops a session by itself when the mothership
+says the organization is closed (`4403`, or a dial answered
+`organization_closed`).
+
+It adds one refusal word, `not_a_runner`. `busy` also means that a session
+already runs, since one does at a time, or that something an earlier one left
+still runs as the account and will not end. It is a method of its own because a connector
+ignores a field it does not know: one that predates sessions would run an agent
+as itself, which on a Mac is root. It answers `-32601` instead.
 
 ### Timeouts
 
