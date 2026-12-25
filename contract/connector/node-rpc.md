@@ -328,5 +328,6 @@ What `Gentility.MachineJobs` does with the `node.job.*` methods and
   five minutes past the job's deadline. `unknown_job` ends the job as lost,
   and an ending is recorded. A machine that cannot be reached is asked again
   hourly, until a day past the deadline.
-- **A Crystal agent is never asked.** A machine served only by one is told its
-  connector is too old.
+- **A Crystal agent is never asked.** A machine served only by one is refused
+  `no_connector`: whatever Connector it has holds no credential for the
+  machine, so it has no socket here.
